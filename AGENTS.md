@@ -11,13 +11,13 @@ max 200 lines per file; max 60 lines per function (90 TSX); complexity 10; max 4
 
 ## Layer Map
 
-- `src/domain`: core domain entities, value objects, and pure business rules (`aqi`, `exposure`, `planner`, `actions`, `profile`, `recommend`).
+- `src/domain`: core domain entities, value objects, and pure business rules (`aqi`, `exposure`, `planner`, `actions`, `profile`, `recommend`, `selectors`).
 - `src/shared`: cross-cutting utilities (`Result`, `ports.ts`, browser storage port, i18n dictionaries, shared UI primitives).
 - `src/config`: static configuration constants, 12-city coordinates, default household persona/presets, and CSP policy.
 - `src/ai`: AI contracts, air-data providers (`OpenMeteoProvider`, `SampleProvider`, `ManualProvider`), egress allowlist, sanitization/grounding guards, runtime helpers, and LLM/local providers (`GeminiProvider`, `LocalProvider`).
 - `src/persistence`: versioned `localStorage` adapter, Zod state schema, and schema migrations (`clearbreath_state_v1`).
 - `src/exports`: CSV formula-sanitized export, RFC 5545 ICS calendar export, JSON profile export/import, and browser download helper.
-- `src/features`: vertical slices (`air-now`, `household`, `plan`, `recommendations`, `compare`, `assistant`, `community`, `print`) containing feature UI and state hooks.
+- `src/features`: vertical slices (`air-now`, `household`, `plan`, `recommendations`, `compare`, `assistant`, `community`) containing feature UI and state hooks.
 - `src/app`: top-level application shell, Zustand store, and persistence sync (`App.tsx`, `store.ts`, `storage-sync.ts`).
 
 ## Commands

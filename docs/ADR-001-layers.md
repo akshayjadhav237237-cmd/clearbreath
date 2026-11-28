@@ -21,6 +21,8 @@ We enforce a strict Clean Architecture layered organization with explicit inward
 
 Dependencies must strictly point inward. Domain and shared modules do not import from features or app modules; verified by tests/layers.test.ts.
 
+State selectors live in `src/domain/selectors` (`selectCurrentReading`, `selectCurrentAqi`, `selectDayPlan`, `selectAqiAndPlan`) as pure projections of app state without importing UI, store, or AI layers, keeping `src/shared` free of domain dependencies.
+
 ## Consequences
 
 - Domain logic is pure, deterministic, and independently verifiable with high-speed unit tests.

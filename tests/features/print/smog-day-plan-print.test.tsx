@@ -2,7 +2,7 @@ import { afterEach, describe, it, expect, vi } from 'vitest';
 import { cleanup, render, screen, fireEvent } from '@testing-library/react';
 import { DEFAULT_HOUSEHOLD_PERSONA } from '../../../src/config/persona';
 import type { DailyPlan } from '../../../src/domain/contracts';
-import { SmogDayPlanPrint } from '../../../src/features/print';
+import { SmogDayPlanPrint } from '../../../src/features/plan';
 
 const TEST_DATE = '2026-11-19';
 

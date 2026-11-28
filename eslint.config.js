@@ -142,7 +142,6 @@ export default tseslint.config(
   },
   {
     files: ['src/shared/**/*'],
-    ignores: ['src/shared/state/**/*'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -156,22 +155,6 @@ export default tseslint.config(
                 PATTERN_APP,
               ],
               message: 'Shared layer cannot import higher layers',
-            },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    files: ['src/shared/state/**/*'],
-    rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            {
-              group: ['**/ai/**', ...UI_FORBIDDEN],
-              message: 'Shared state selectors cannot import UI or AI layers',
             },
           ],
         },
