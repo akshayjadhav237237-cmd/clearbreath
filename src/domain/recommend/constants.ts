@@ -22,38 +22,45 @@ export const MINUTES_PER_DAY = 1440;
 export const RECOMMENDATION_SOURCES: Readonly<
   Record<string, RecommendationSource>
 > = {
-  'dmrc-sustainability-2022': {
-    id: 'dmrc-sustainability-2022',
-    title:
-      'Delhi Metro Rail Corporation Annual Sustainability and Carbon Emission Report',
+  'dmrc-sustainability-report': {
+    id: 'dmrc-sustainability-report',
+    title: 'Delhi Metro Rail Corporation Sustainability Report 2015-16',
     url: 'https://delhimetrorail.com/otherdocuments/Sustainability-Report.pdf',
   },
-  'cpcb-arai-vehicular-emissions-2020': {
-    id: 'cpcb-arai-vehicular-emissions-2020',
-    title: 'CPCB & ARAI Emission Factor Database for Indian In-Use Vehicles',
+  'cpcb-arai-vehicular-emissions-2008': {
+    id: 'cpcb-arai-vehicular-emissions-2008',
+    title:
+      'CPCB & ARAI Emission Factor Development for Indian Vehicles (ICAP Draft Report, Rev. 4, 2008)',
     url: 'https://cpcb.gov.in/source-apportioment-studies/Emission_Factors_Vehicles.pdf',
   },
   'ashrae-62-2-residential': {
     id: 'ashrae-62-2-residential',
     title:
-      'ASHRAE Standard 62.2: Ventilation and Acceptable Indoor Air Quality in Residential Buildings',
-    url: 'https://www.ashrae.org/technical-resources/standards-and-guidelines',
+      'ASHRAE Standard 62.2-2022: Ventilation and Acceptable Indoor Air Quality in Residential Buildings (PNNL Mirror)',
+    url: 'https://basc.pnnl.gov/library/standard-622-2022-ventilation-and-acceptable-indoor-air-quality-residential-buildings',
   },
-  'cdc-niosh-n95-fit': {
-    id: 'cdc-niosh-n95-fit',
-    title: 'CDC/NIOSH Approved Filtering Facepiece Respirators Reference',
-    url: 'https://www.cdc.gov/niosh/ppe/niosh-approved-respirators/ffr-cel.html',
+  'epa-efh-chapter-19': {
+    id: 'epa-efh-chapter-19',
+    title:
+      'US EPA Exposure Factors Handbook Chapter 19 (2018 Update): Building Characteristics & Particle Deposition',
+    url: 'https://www.epa.gov/expobox/exposure-factors-handbook-chapter-19',
+  },
+  'ecfr-niosh-42cfr84': {
+    id: 'ecfr-niosh-42cfr84',
+    title:
+      '42 CFR Part 84 Subpart K (§ 84.170): NIOSH Nonpowered Particulate Respirators (N95 95% Minimum)',
+    url: 'https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-42.xml?part=84&subpart=K',
   },
   'cpcb-naqi-2014': {
     id: 'cpcb-naqi-2014',
     title: 'CPCB National Air Quality Index Guidelines',
     url: 'https://cpcb.gov.in/National-Air-Quality-Index/',
   },
-  'epa-indoor-pm-penetration': {
-    id: 'epa-indoor-pm-penetration',
+  'epa-indoor-pm': {
+    id: 'epa-indoor-pm',
     title:
-      'EPA Indoor Air Quality: Particulate Matter Penetration and Infiltration Factors',
-    url: 'https://www.epa.gov/indoor-air-quality-iaq',
+      'US EPA Indoor Particulate Matter: Infiltration, Combustion & Kitchen Ventilation',
+    url: 'https://www.epa.gov/indoor-air-quality-iaq/indoor-particulate-matter',
   },
 };
 

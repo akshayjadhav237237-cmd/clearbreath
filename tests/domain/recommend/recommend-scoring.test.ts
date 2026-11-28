@@ -78,7 +78,7 @@ describe('compareChoices option comparison', () => {
     costRupees: 0,
     effort: 1,
     effects: [],
-    sourceIds: ['cpcb-arai-vehicular-emissions-2020'],
+    sourceIds: ['cpcb-arai-vehicular-emissions-2008'],
     confidence: 'high',
   };
 

@@ -1,5 +1,5 @@
 import type { CommuteMode } from '../contracts';
-import { SOURCE_DMRC, SOURCE_EMISSIONS_INVENTORY } from './sources';
+import { SOURCE_DMRC, SOURCE_WRI_TRANSPORT } from './sources';
 
 /** Transit mode carbon intensity metadata in integer grams CO2e per passenger-km. */
 export interface TransitEmissionFactor {
@@ -8,19 +8,19 @@ export interface TransitEmissionFactor {
   readonly sourceId: string;
 }
 
-/** Official emission factors for commute transit modes in integer g CO2e/pkm. */
+/** Scenario commute emission factors in integer g CO2e/pkm anchored to India GHG / DMRC references. */
 export const COMMUTE_EMISSION_FACTORS: Readonly<
   Record<CommuteMode, TransitEmissionFactor>
 > = {
   walk: {
     mode: 'walk',
     co2eGramsPerKm: 0,
-    sourceId: SOURCE_EMISSIONS_INVENTORY,
+    sourceId: SOURCE_WRI_TRANSPORT,
   },
   cycle: {
     mode: 'cycle',
     co2eGramsPerKm: 0,
-    sourceId: SOURCE_EMISSIONS_INVENTORY,
+    sourceId: SOURCE_WRI_TRANSPORT,
   },
   metro: {
     mode: 'metro',
@@ -30,22 +30,22 @@ export const COMMUTE_EMISSION_FACTORS: Readonly<
   bus: {
     mode: 'bus',
     co2eGramsPerKm: 45,
-    sourceId: SOURCE_EMISSIONS_INVENTORY,
+    sourceId: SOURCE_WRI_TRANSPORT,
   },
   twoWheeler: {
     mode: 'twoWheeler',
     co2eGramsPerKm: 75,
-    sourceId: SOURCE_EMISSIONS_INVENTORY,
+    sourceId: SOURCE_WRI_TRANSPORT,
   },
   autoRickshaw: {
     mode: 'autoRickshaw',
     co2eGramsPerKm: 60,
-    sourceId: SOURCE_EMISSIONS_INVENTORY,
+    sourceId: SOURCE_WRI_TRANSPORT,
   },
   car: {
     mode: 'car',
     co2eGramsPerKm: 140,
-    sourceId: SOURCE_EMISSIONS_INVENTORY,
+    sourceId: SOURCE_WRI_TRANSPORT,
   },
 };
 

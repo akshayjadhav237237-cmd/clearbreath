@@ -1,10 +1,12 @@
 import type { Action } from '../contracts';
 import {
+  SOURCE_ARAI,
+  SOURCE_CPCB_DOS,
   SOURCE_DMRC,
-  SOURCE_EMISSIONS_INVENTORY,
+  SOURCE_ECFR_N95,
   SOURCE_IITK,
-  SOURCE_NIOSH,
-  SOURCE_SAMEER,
+  SOURCE_WHO_INTERVENTIONS,
+  SOURCE_WRI_TRANSPORT,
 } from './sources';
 
 const CAT_MOBILITY = 'mobility';
@@ -35,7 +37,7 @@ export const MOBILITY_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 5000,
       },
     ],
-    sourceIds: [SOURCE_DMRC, SOURCE_EMISSIONS_INVENTORY],
+    sourceIds: [SOURCE_DMRC, SOURCE_WRI_TRANSPORT, SOURCE_ARAI],
     confidence: CONF_HIGH,
   },
   {
@@ -58,7 +60,7 @@ export const MOBILITY_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 2000,
       },
     ],
-    sourceIds: [SOURCE_EMISSIONS_INVENTORY, SOURCE_IITK],
+    sourceIds: [SOURCE_WRI_TRANSPORT, SOURCE_ARAI, SOURCE_IITK],
     confidence: CONF_HIGH,
   },
   {
@@ -81,7 +83,7 @@ export const MOBILITY_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 1000,
       },
     ],
-    sourceIds: [SOURCE_EMISSIONS_INVENTORY],
+    sourceIds: [SOURCE_CPCB_DOS, SOURCE_WRI_TRANSPORT],
     confidence: CONF_MEDIUM,
   },
   {
@@ -104,7 +106,7 @@ export const MOBILITY_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 2500,
       },
     ],
-    sourceIds: [SOURCE_EMISSIONS_INVENTORY, SOURCE_SAMEER],
+    sourceIds: [SOURCE_CPCB_DOS, SOURCE_WRI_TRANSPORT],
     confidence: CONF_MEDIUM,
   },
   {
@@ -122,7 +124,7 @@ export const MOBILITY_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 3500,
       },
     ],
-    sourceIds: [SOURCE_SAMEER, SOURCE_IITK],
+    sourceIds: [SOURCE_CPCB_DOS, SOURCE_IITK],
     confidence: CONF_HIGH,
   },
   {
@@ -145,7 +147,7 @@ export const MOBILITY_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 8500,
       },
     ],
-    sourceIds: [SOURCE_NIOSH, SOURCE_SAMEER],
+    sourceIds: [SOURCE_ECFR_N95, SOURCE_WHO_INTERVENTIONS, SOURCE_CPCB_DOS],
     confidence: CONF_HIGH,
   },
 ];

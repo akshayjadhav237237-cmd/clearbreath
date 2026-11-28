@@ -10,9 +10,10 @@ import type {
 } from './types';
 
 const SOURCE_ASHRAE = 'ashrae-62-2-residential';
-const SOURCE_PENETRATION = 'epa-indoor-pm-penetration';
+const SOURCE_EFH_19 = 'epa-efh-chapter-19';
+const SOURCE_PENETRATION = 'epa-indoor-pm';
 const SOURCE_THATCHER = 'thatcher-deposition-pm25';
-const SOURCE_NIOSH_FIT = 'cdc-niosh-n95-fit';
+const SOURCE_NIOSH_FIT = 'ecfr-niosh-42cfr84';
 const SOURCE_CDC_MASK = 'cdc-mask-study';
 const SOURCE_CLOTH_MASK = 'epa-cloth-mask-efficiency';
 const SOURCE_EPA_EXPOSURE = 'epa-exposure-factors-handbook';
@@ -22,40 +23,49 @@ export const EXPOSURE_SOURCES: Readonly<Record<string, SourceReference>> = {
   [SOURCE_ASHRAE]: {
     id: SOURCE_ASHRAE,
     title:
-      'ASHRAE Standard 62.2: Ventilation and Acceptable Indoor Air Quality in Residential Buildings',
-    url: 'https://www.ashrae.org/technical-resources/standards-and-guidelines',
+      'ASHRAE Standard 62.2-2022: Ventilation and Acceptable Indoor Air Quality in Residential Buildings (PNNL Mirror)',
+    url: 'https://basc.pnnl.gov/library/standard-622-2022-ventilation-and-acceptable-indoor-air-quality-residential-buildings',
+  },
+  [SOURCE_EFH_19]: {
+    id: SOURCE_EFH_19,
+    title:
+      'US EPA Exposure Factors Handbook Chapter 19 (2018 Update): Building Characteristics & Particle Deposition',
+    url: 'https://www.epa.gov/expobox/exposure-factors-handbook-chapter-19',
   },
   [SOURCE_PENETRATION]: {
     id: SOURCE_PENETRATION,
     title:
-      'EPA Indoor Air Quality: Particulate Matter Penetration and Infiltration Factors',
-    url: 'https://www.epa.gov/indoor-air-quality-iaq',
+      'US EPA Indoor Particulate Matter: Infiltration, Combustion & Kitchen Ventilation',
+    url: 'https://www.epa.gov/indoor-air-quality-iaq/indoor-particulate-matter',
   },
   [SOURCE_THATCHER]: {
     id: SOURCE_THATCHER,
     title:
-      'Thatcher & Layton: Deposition, Resuspension, and Penetration of Particles within a Residence',
+      'Thatcher & Layton (1995) & Thatcher et al. (2002 via EPA EFH Table 19-35): Indoor Particle Deposition',
     url: 'https://doi.org/10.1016/1352-2310(95)00016-R',
   },
   [SOURCE_NIOSH_FIT]: {
     id: SOURCE_NIOSH_FIT,
-    title: 'CDC/NIOSH Approved Filtering Facepiece Respirators Reference',
-    url: 'https://www.cdc.gov/niosh/ppe/niosh-approved-respirators/ffr-cel.html',
+    title:
+      '42 CFR Part 84 Subpart K (§ 84.170): NIOSH Nonpowered Particulate Respirators (N95 95% Minimum)',
+    url: 'https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-42.xml?part=84&subpart=K',
   },
   [SOURCE_CDC_MASK]: {
     id: SOURCE_CDC_MASK,
-    title: 'CDC Laboratory Evaluation of Mask Efficacy and Inward Leakage',
-    url: 'https://www.cdc.gov/mmwr/volumes/70/wr/mm7007e1.htm',
+    title:
+      'Brooks et al. (MMWR 2021, PMC7891692): Maximizing Fit for Cloth and Medical Procedure Masks',
+    url: 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC7891692&retmode=xml',
   },
   [SOURCE_CLOTH_MASK]: {
     id: SOURCE_CLOTH_MASK,
     title:
-      'US EPA Research: Evaluating the Effectiveness of Facial Coverings and Masks',
+      'US EPA Research: Evaluating the Effectiveness of Facial Coverings and Masks (links Clapp et al. PMC7729588)',
     url: 'https://www.epa.gov/emergency-response-research/evaluating-effectiveness-facial-coverings-and-masks',
   },
   [SOURCE_EPA_EXPOSURE]: {
     id: SOURCE_EPA_EXPOSURE,
-    title: 'EPA Exposure Factors Handbook Chapter 6: Inhalation Rates',
+    title:
+      'US EPA Exposure Factors Handbook Chapter 6: Inhalation Rates (2011)',
     url: 'https://www.epa.gov/expobox/exposure-factors-handbook-chapter-6',
   },
 };

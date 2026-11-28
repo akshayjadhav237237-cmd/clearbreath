@@ -146,9 +146,10 @@ describe('Exposure engine - parameter validation and sources', () => {
     expect(EXPOSURE_SOURCES['ashrae-62-2-residential']?.id).toBe(
       'ashrae-62-2-residential'
     );
-    expect(EXPOSURE_SOURCES['epa-indoor-pm-penetration']?.id).toBe(
-      'epa-indoor-pm-penetration'
+    expect(EXPOSURE_SOURCES['epa-efh-chapter-19']?.id).toBe(
+      'epa-efh-chapter-19'
     );
+    expect(EXPOSURE_SOURCES['epa-indoor-pm']?.id).toBe('epa-indoor-pm');
     expect(EXPOSURE_SOURCES['thatcher-deposition-pm25']?.id).toBe(
       'thatcher-deposition-pm25'
     );

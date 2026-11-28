@@ -18,7 +18,7 @@ export const TEST_ACTION_CATALOG: readonly Action[] = [
         reductionBasisPoints: 6500,
       },
     ],
-    sourceIds: [SOURCE_ASHRAE, 'epa-indoor-pm-penetration'],
+    sourceIds: [SOURCE_ASHRAE, 'epa-indoor-pm'],
     confidence: 'high',
   },
   {
@@ -35,7 +35,7 @@ export const TEST_ACTION_CATALOG: readonly Action[] = [
         reductionBasisPoints: 8500,
       },
     ],
-    sourceIds: ['cdc-niosh-n95-fit'],
+    sourceIds: ['ecfr-niosh-42cfr84'],
     confidence: 'high',
   },
   {
@@ -88,7 +88,7 @@ export const TEST_ACTION_CATALOG: readonly Action[] = [
         reductionBasisPoints: 8000,
       },
     ],
-    sourceIds: ['epa-indoor-pm-penetration'],
+    sourceIds: ['epa-indoor-pm'],
     confidence: 'high',
   },
   {
@@ -111,8 +111,8 @@ export const TEST_ACTION_CATALOG: readonly Action[] = [
       },
     ],
     sourceIds: [
-      'dmrc-sustainability-2022',
-      'cpcb-arai-vehicular-emissions-2020',
+      'dmrc-sustainability-report',
+      'cpcb-arai-vehicular-emissions-2008',
     ],
     confidence: 'high',
   },

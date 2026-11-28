@@ -28,11 +28,12 @@ interface WhyThisDrawerProps {
 
 const RECOMMENDATION_ORGS: Readonly<Record<string, string>> = {
   'ashrae-62-2-residential': 'ASHRAE',
+  'epa-efh-chapter-19': 'US Environmental Protection Agency',
   'cpcb-naqi-2014': 'Central Pollution Control Board',
-  'cpcb-arai-vehicular-emissions-2020': 'CPCB & ARAI',
-  'dmrc-sustainability-2022': 'Delhi Metro Rail Corporation',
-  'cdc-niosh-n95-fit': 'CDC NIOSH',
-  'epa-indoor-pm-penetration': 'US Environmental Protection Agency',
+  'cpcb-arai-vehicular-emissions-2008': 'CPCB & ARAI',
+  'dmrc-sustainability-report': 'Delhi Metro Rail Corporation',
+  'ecfr-niosh-42cfr84': 'US National Archives eCFR / NIOSH',
+  'epa-indoor-pm': 'US Environmental Protection Agency',
 };
 
 const DEFAULT_FORMULA_ID = 'indoor-pm25-mass-balance';
@@ -45,24 +46,15 @@ function resolveSingleSource(
   fallbackOrg: string
 ): ResolvedSource | null {
   const actionSource = getActionSourceById(id);
-  if (actionSource) {
-    return {
-      id: actionSource.id,
-      title: actionSource.title,
-      organization: actionSource.organization,
-      url: actionSource.url,
-    };
-  }
+  if (actionSource) return actionSource;
   const recSource = RECOMMENDATION_SOURCES[id];
-  if (recSource) {
-    return {
-      id: recSource.id,
-      title: recSource.title,
-      organization: RECOMMENDATION_ORGS[id] ?? fallbackOrg,
-      url: recSource.url,
-    };
-  }
-  return null;
+  if (!recSource) return null;
+  return {
+    id: recSource.id,
+    title: recSource.title,
+    organization: RECOMMENDATION_ORGS[id] ?? fallbackOrg,
+    url: recSource.url,
+  };
 }
 
 function resolveActionSources(

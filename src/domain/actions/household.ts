@@ -1,4 +1,11 @@
 import type { Action } from '../contracts';
+import {
+  SOURCE_CPCB_NAQI_REPORT,
+  SOURCE_EPA_CLEANERS,
+  SOURCE_EPA_PM,
+  SOURCE_IITK,
+  SOURCE_WHO_COOKING,
+} from './sources';
 
 /** Curated residential particulate mitigation and source elimination actions. */
 export const HOUSEHOLD_ACTIONS: readonly Action[] = [
@@ -17,7 +24,7 @@ export const HOUSEHOLD_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 8000,
       },
     ],
-    sourceIds: ['who-air-quality-guidelines-2021', 'iitk-delhi-air-study'],
+    sourceIds: [SOURCE_WHO_COOKING, SOURCE_IITK],
     confidence: 'high',
   },
   {
@@ -35,7 +42,7 @@ export const HOUSEHOLD_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 4000,
       },
     ],
-    sourceIds: ['cpcb-sameer-guidelines', 'iitk-delhi-air-study'],
+    sourceIds: [SOURCE_CPCB_NAQI_REPORT, SOURCE_IITK],
     confidence: 'high',
   },
   {
@@ -53,7 +60,7 @@ export const HOUSEHOLD_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 3500,
       },
     ],
-    sourceIds: ['epa-indoor-air-cleaners', 'who-air-quality-guidelines-2021'],
+    sourceIds: [SOURCE_EPA_PM],
     confidence: 'medium',
   },
   {
@@ -71,7 +78,7 @@ export const HOUSEHOLD_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 2500,
       },
     ],
-    sourceIds: ['epa-indoor-air-cleaners'],
+    sourceIds: [SOURCE_EPA_CLEANERS],
     confidence: 'high',
   },
 ];

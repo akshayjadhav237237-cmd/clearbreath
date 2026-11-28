@@ -66,7 +66,11 @@ export function buildExplanation(
   const formulaId = firstEffect
     ? firstEffect.formulaId
     : 'indoor-pm25-mass-balance';
-  const defaultSources = ['ashrae-62-2-residential', 'cpcb-naqi-2014'];
+  const defaultSources = [
+    'ashrae-62-2-residential',
+    'epa-efh-chapter-19',
+    'cpcb-naqi-2014',
+  ];
   const allSourceIds = Array.from(
     new Set([...action.sourceIds, ...defaultSources])
   );

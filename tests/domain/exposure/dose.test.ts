@@ -125,7 +125,9 @@ describe('Exposure engine - mask efficiencies, breathing rates, and sources', ()
   });
 
   it('verifies breathing rate and mask literature sources', () => {
-    expect(EXPOSURE_SOURCES['cdc-niosh-n95-fit']?.id).toBe('cdc-niosh-n95-fit');
+    expect(EXPOSURE_SOURCES['ecfr-niosh-42cfr84']?.id).toBe(
+      'ecfr-niosh-42cfr84'
+    );
     expect(EXPOSURE_SOURCES['cdc-mask-study']?.id).toBe('cdc-mask-study');
     expect(EXPOSURE_SOURCES['epa-cloth-mask-efficiency']?.id).toBe(
       'epa-cloth-mask-efficiency'

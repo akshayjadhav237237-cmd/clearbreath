@@ -13,7 +13,7 @@ import {
   COMMUTE_EMISSION_FACTORS,
   SOURCE_ARAI,
   SOURCE_DMRC,
-  SOURCE_EMISSIONS_INVENTORY,
+  SOURCE_WRI_TRANSPORT,
   calculateCommuteEmissionsGrams,
   calculateModalShiftSavingsGrams,
   getActionById,
@@ -94,9 +94,9 @@ describe('Domain Actions Catalog attributes and sources', () => {
         expect(registeredSourceIds.has(sourceId)).toBe(true);
       }
     }
-    expect(getActionSourceById('cpcb-emissions-inventory')).toBeDefined();
+    expect(getActionSourceById('wri-india-transport-ef-2015')).toBeDefined();
     expect(getActionSourceById('unknown-source-id')).toBeUndefined();
-    expect(SOURCE_ARAI).toBe('cpcb-arai-vehicular-emissions-2020');
+    expect(SOURCE_ARAI).toBe('cpcb-arai-vehicular-emissions-2008');
     expect(ACTION_SOURCES_MAP.size).toBe(ACTION_SOURCES.length);
   });
 });
@@ -107,13 +107,13 @@ describe('Domain Actions transit emissions and file limits', () => {
       CommuteMode,
       { co2e: number; source: string }
     > = {
-      walk: { co2e: 0, source: SOURCE_EMISSIONS_INVENTORY },
-      cycle: { co2e: 0, source: SOURCE_EMISSIONS_INVENTORY },
+      walk: { co2e: 0, source: SOURCE_WRI_TRANSPORT },
+      cycle: { co2e: 0, source: SOURCE_WRI_TRANSPORT },
       metro: { co2e: 18, source: SOURCE_DMRC },
-      bus: { co2e: 45, source: SOURCE_EMISSIONS_INVENTORY },
-      twoWheeler: { co2e: 75, source: SOURCE_EMISSIONS_INVENTORY },
-      autoRickshaw: { co2e: 60, source: SOURCE_EMISSIONS_INVENTORY },
-      car: { co2e: 140, source: SOURCE_EMISSIONS_INVENTORY },
+      bus: { co2e: 45, source: SOURCE_WRI_TRANSPORT },
+      twoWheeler: { co2e: 75, source: SOURCE_WRI_TRANSPORT },
+      autoRickshaw: { co2e: 60, source: SOURCE_WRI_TRANSPORT },
+      car: { co2e: 140, source: SOURCE_WRI_TRANSPORT },
     };
 
     for (const [mode, meta] of Object.entries(expectedFactors)) {

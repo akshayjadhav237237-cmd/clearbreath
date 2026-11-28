@@ -1,10 +1,10 @@
 import type { Action } from '../contracts';
 import {
-  SOURCE_EMISSIONS_INVENTORY,
+  SOURCE_CPCB_NAQI_REPORT,
   SOURCE_EPA_CLEANERS,
   SOURCE_IITK,
   SOURCE_SAMEER,
-  SOURCE_WHO,
+  SOURCE_WHO_INTERVENTIONS,
 } from './sources';
 
 const CAT_COMMUNITY = 'community';
@@ -46,7 +46,7 @@ export const COMMUNITY_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 4500,
       },
     ],
-    sourceIds: [SOURCE_EPA_CLEANERS, SOURCE_WHO],
+    sourceIds: [SOURCE_EPA_CLEANERS, SOURCE_WHO_INTERVENTIONS],
     confidence: CONF_MEDIUM,
   },
   {
@@ -64,7 +64,7 @@ export const COMMUNITY_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 3500,
       },
     ],
-    sourceIds: [SOURCE_SAMEER, SOURCE_IITK],
+    sourceIds: [SOURCE_IITK, SOURCE_CPCB_NAQI_REPORT],
     confidence: CONF_MEDIUM,
   },
   {
@@ -82,7 +82,7 @@ export const COMMUNITY_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 3000,
       },
     ],
-    sourceIds: [SOURCE_SAMEER, SOURCE_EMISSIONS_INVENTORY],
+    sourceIds: [SOURCE_CPCB_NAQI_REPORT],
     confidence: 'low',
   },
 ];

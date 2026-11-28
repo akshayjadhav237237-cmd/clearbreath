@@ -1,9 +1,10 @@
 import type { Action } from '../contracts';
 import {
-  SOURCE_EPA_CLEANERS,
-  SOURCE_IITK,
-  SOURCE_SAMEER,
+  SOURCE_EPA_DIY,
+  SOURCE_EPA_PM,
+  SOURCE_EPA_SOURCES_PM,
   SOURCE_WHO,
+  SOURCE_WHO_INTERVENTIONS,
 } from './sources';
 
 const CAT_INDOOR = 'indoor';
@@ -27,7 +28,7 @@ export const INDOOR_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 2000,
       },
     ],
-    sourceIds: [SOURCE_EPA_CLEANERS, SOURCE_IITK],
+    sourceIds: [SOURCE_EPA_SOURCES_PM],
     confidence: CONF_HIGH,
   },
   {
@@ -45,7 +46,7 @@ export const INDOOR_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 6500,
       },
     ],
-    sourceIds: [SOURCE_EPA_CLEANERS, SOURCE_WHO],
+    sourceIds: [SOURCE_EPA_DIY, SOURCE_WHO_INTERVENTIONS],
     confidence: CONF_HIGH,
   },
   {
@@ -63,7 +64,7 @@ export const INDOOR_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 3000,
       },
     ],
-    sourceIds: [SOURCE_SAMEER, SOURCE_IITK],
+    sourceIds: [SOURCE_WHO_INTERVENTIONS],
     confidence: CONF_HIGH,
   },
   {
@@ -81,7 +82,7 @@ export const INDOOR_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 1500,
       },
     ],
-    sourceIds: [SOURCE_WHO, SOURCE_EPA_CLEANERS],
+    sourceIds: [SOURCE_EPA_SOURCES_PM],
     confidence: 'medium',
   },
   {
@@ -99,7 +100,7 @@ export const INDOOR_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 4000,
       },
     ],
-    sourceIds: [SOURCE_WHO, SOURCE_EPA_CLEANERS],
+    sourceIds: [SOURCE_EPA_PM],
     confidence: CONF_HIGH,
   },
   {
@@ -117,7 +118,7 @@ export const INDOOR_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 4500,
       },
     ],
-    sourceIds: [SOURCE_IITK, SOURCE_WHO],
+    sourceIds: [SOURCE_EPA_SOURCES_PM, SOURCE_WHO],
     confidence: 'low',
   },
 ];

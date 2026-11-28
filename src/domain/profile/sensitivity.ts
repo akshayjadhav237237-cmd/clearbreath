@@ -1,7 +1,7 @@
 import type { Member, SensitivityLevel } from '../contracts';
 
-/** Verified provenance identifier for CPCB-based vulnerability classification. */
-export const CPCB_SENSITIVITY_SOURCE_ID = 'cpcb-sensitivity-classification';
+/** Internal Clearbreath clinical triage rule identifier (informed generally by CPCB NAQI Table 3.12). */
+export const SENSITIVITY_RULE_BASIS = 'clearbreath-sensitivity-heuristic';
 
 /** Determines member sensitivity level strictly for exposure advisory tiering. */
 export function determineMemberSensitivity(member: Member): SensitivityLevel {

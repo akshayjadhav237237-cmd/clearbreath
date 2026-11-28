@@ -1,10 +1,9 @@
 import type { Action } from '../contracts';
 import {
+  SOURCE_CPCB_NAQI_REPORT,
+  SOURCE_ECFR_N95,
   SOURCE_IITK,
-  SOURCE_LANCET,
-  SOURCE_NIOSH,
-  SOURCE_SAMEER,
-  SOURCE_WHO,
+  SOURCE_WHO_INTERVENTIONS,
 } from './sources';
 
 const CAT_OUTDOOR = 'outdoor';
@@ -28,7 +27,7 @@ export const OUTDOOR_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 4000,
       },
     ],
-    sourceIds: [SOURCE_SAMEER, SOURCE_LANCET],
+    sourceIds: [SOURCE_WHO_INTERVENTIONS],
     confidence: CONF_HIGH,
   },
   {
@@ -46,7 +45,7 @@ export const OUTDOOR_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 9500,
       },
     ],
-    sourceIds: [SOURCE_NIOSH, SOURCE_WHO],
+    sourceIds: [SOURCE_ECFR_N95, SOURCE_WHO_INTERVENTIONS],
     confidence: CONF_HIGH,
   },
   {
@@ -64,7 +63,7 @@ export const OUTDOOR_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 9400,
       },
     ],
-    sourceIds: [SOURCE_WHO, SOURCE_NIOSH],
+    sourceIds: [SOURCE_WHO_INTERVENTIONS],
     confidence: CONF_HIGH,
   },
   {
@@ -82,7 +81,7 @@ export const OUTDOOR_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 7000,
       },
     ],
-    sourceIds: [SOURCE_SAMEER, SOURCE_LANCET],
+    sourceIds: [SOURCE_WHO_INTERVENTIONS, SOURCE_CPCB_NAQI_REPORT],
     confidence: CONF_HIGH,
   },
   {
@@ -100,7 +99,7 @@ export const OUTDOOR_ACTIONS: readonly Action[] = [
         reductionBasisPoints: 5000,
       },
     ],
-    sourceIds: [SOURCE_SAMEER, SOURCE_IITK],
+    sourceIds: [SOURCE_WHO_INTERVENTIONS, SOURCE_IITK],
     confidence: CONF_HIGH,
   },
 ];

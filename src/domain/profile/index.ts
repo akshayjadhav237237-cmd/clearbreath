@@ -8,7 +8,7 @@ export {
 } from './schemas';
 
 export {
-  CPCB_SENSITIVITY_SOURCE_ID,
+  SENSITIVITY_RULE_BASIS,
   determineHouseholdSensitivity,
   determineMemberSensitivity,
 } from './sensitivity';

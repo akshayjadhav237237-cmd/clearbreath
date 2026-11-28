@@ -113,13 +113,11 @@ describe('RecommendationsPanel Why this? provenance drawer', () => {
     expect(
       screen.getByText(/standard diurnal exposure pattern/i)
     ).toBeDefined();
-    const iitkLink = screen.getByRole('link', {
-      name: /iit kanpur comprehensive study/i,
+    const whoLink = screen.getByRole('link', {
+      name: /who global air quality guidelines 2021/i,
     });
-    expect(iitkLink.getAttribute('href')).toMatch(/^https:\/\//);
-    expect(
-      screen.getByText(/Indian Institute of Technology Kanpur/)
-    ).toBeDefined();
+    expect(whoLink.getAttribute('href')).toMatch(/^https:\/\//);
+    expect(screen.getByText(/World Health Organization/)).toBeDefined();
     const ashraeLink = screen.getByRole('link', {
       name: /ashrae standard 62\.2/i,
     });

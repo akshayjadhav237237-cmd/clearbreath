@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_HOUSEHOLD_PERSONA } from '../../../src/config/persona';
 import {
-  CPCB_SENSITIVITY_SOURCE_ID,
+  SENSITIVITY_RULE_BASIS,
   commuteSchema,
   homeProfileSchema,
   householdProfileSchema,
@@ -88,8 +88,8 @@ describe('Profile lifestyle validation and individual schemas', () => {
     ).toBe(false);
   });
 
-  it('exports valid individual schemas and source id', () => {
-    expect(CPCB_SENSITIVITY_SOURCE_ID).toBe('cpcb-sensitivity-classification');
+  it('exports valid individual schemas and sensitivity rule basis', () => {
+    expect(SENSITIVITY_RULE_BASIS).toBe('clearbreath-sensitivity-heuristic');
     const memberParsed = memberSchema.safeParse({
       id: 'm1',
       ageGroup: 'adult',
