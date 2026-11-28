@@ -24,6 +24,7 @@ export interface AppState {
   readonly activePreset: PresetKey;
   readonly completedActionIds: readonly string[];
   readonly hourlySeries: HourlySeries | null;
+  readonly nowMs: number | undefined;
   readonly isAirDataLoading: boolean;
   readonly airDataError: string | null;
   readonly aiConsent: boolean;
@@ -39,6 +40,7 @@ export interface AppState {
   ) => void;
   readonly toggleActionCompleted: (actionId: string) => void;
   readonly setHourlySeries: (series: HourlySeries | null) => void;
+  readonly setNowMs: (nowMs: number | undefined) => void;
   readonly setAirDataLoading: (loading: boolean) => void;
   readonly setAirDataError: (error: string | null) => void;
   readonly setAiConsent: (consent: boolean) => void;
@@ -56,6 +58,7 @@ export const useAppStore = create<AppState>((set) => ({
   activePreset: 'delhiFamily',
   completedActionIds: [],
   hourlySeries: null,
+  nowMs: undefined,
   isAirDataLoading: false,
   airDataError: null,
   aiConsent: false,
@@ -82,6 +85,7 @@ export const useAppStore = create<AppState>((set) => ({
       return { completedActionIds: updated };
     }),
   setHourlySeries: (hourlySeries) => set({ hourlySeries }),
+  setNowMs: (nowMs) => set({ nowMs }),
   setAirDataLoading: (isAirDataLoading) => set({ isAirDataLoading }),
   setAirDataError: (airDataError) => set({ airDataError }),
   setAiConsent: (aiConsent) => set({ aiConsent }),

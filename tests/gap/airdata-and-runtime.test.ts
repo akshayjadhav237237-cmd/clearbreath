@@ -120,6 +120,7 @@ describe('OpenMeteoProvider HTTP, schema, and defaults', () => {
     );
     expect(res.ok).toBe(true);
     if (res.ok) {
+      expect(res.value.utcOffsetSeconds).toBe(0);
       expect(res.value.readings[0]).toEqual({ hour: 0, pm25: 25, pm10: 40 });
       expect(res.value.readings[1]).toEqual({ hour: 1, pm25: 0, pm10: 50 });
       expect(res.value.readings[2]).toEqual({ hour: 2, pm25: 90, pm10: 90 });

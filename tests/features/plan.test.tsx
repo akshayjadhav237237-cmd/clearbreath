@@ -5,7 +5,7 @@ import { DEFAULT_HOUSEHOLD_PERSONA } from '../../src/config/persona';
 import type { HourlyReading } from '../../src/domain/contracts';
 import { AirNowPanel } from '../../src/features/air-now';
 import { PlanPanel } from '../../src/features/plan';
-import { selectCurrentAqi } from '../../src/shared/state/selectors';
+import { selectCurrentAqi } from '../../src/domain/selectors';
 
 const DELHI_CITY = 'Delhi';
 
@@ -28,6 +28,7 @@ beforeEach(() => {
     hourlySeries: null,
     profile: DEFAULT_HOUSEHOLD_PERSONA,
     language: 'en',
+    nowMs: undefined,
   });
 });
 
@@ -77,6 +78,33 @@ describe('PlanPanel selector integration and layout', () => {
     expect(screen.getByText(/AQI 201 • POOR/)).toBeDefined();
     expect(screen.queryByText(/AQI 405/)).toBeNull();
     expect(screen.getByText(/Peak: 255 µg\/m³/)).toBeDefined();
+  });
+
+  it('tracks nowMs across AirNow and Plan/Print using city utcOffsetSeconds', () => {
+    const readings = buildReadings(91, 150, 255, 400).map((r) =>
+      r.hour === 22 ? { hour: 22, pm25: 180, pm10: 250 } : r
+    );
+    const nightUtcMs = Date.UTC(2026, 10, 28, 17, 15, 0);
+    useAppStore.setState({
+      hourlySeries: {
+        city: DELHI_CITY,
+        readings,
+        isSample: false,
+        utcOffsetSeconds: 19800,
+      },
+      nowMs: nightUtcMs,
+    });
+
+    render(
+      <>
+        <AirNowPanel />
+        <PlanPanel />
+      </>
+    );
+
+    expect(screen.getByText(/very poor \(aqi 346\)/i)).toBeDefined();
+    expect(screen.getByText(/AQI 346 • VERY POOR/)).toBeDefined();
+    expect(screen.getByText(/2026-11-28/)).toBeDefined();
   });
 });
 

@@ -19,7 +19,7 @@ import type {
 } from '../../domain/contracts';
 import { ACTION_CATALOG } from '../../domain/actions';
 import { generateRecommendations } from '../../domain/recommend';
-import { selectCurrentAqi } from '../../shared/state/selectors';
+import { selectCurrentAqi } from '../../domain/selectors';
 
 interface ParseFileContext {
   readonly file: File;

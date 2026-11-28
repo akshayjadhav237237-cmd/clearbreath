@@ -69,6 +69,7 @@ export class OpenMeteoProvider implements AirDataProvider {
       return ok({
         city,
         readings,
+        utcOffsetSeconds: parsed.data.utc_offset_seconds,
         isSample: false,
         attribution: OPEN_METEO_ATTRIBUTION_TEXT,
       });

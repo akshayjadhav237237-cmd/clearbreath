@@ -19,6 +19,7 @@ describe('SampleProvider scenario simulations', () => {
     if (isOk(res)) {
       expect(res.value.readings).toHaveLength(24);
       expect(res.value.isSample).toBe(true);
+      expect(res.value.utcOffsetSeconds).toBeUndefined();
       expect(res.value.readings[0]?.pm25).toBeGreaterThan(100);
     }
   });
@@ -29,6 +30,7 @@ describe('SampleProvider scenario simulations', () => {
     expect(isOk(res)).toBe(true);
     if (isOk(res)) {
       expect(res.value.readings).toHaveLength(24);
+      expect(res.value.utcOffsetSeconds).toBeUndefined();
       expect(res.value.readings[12]?.pm25).toBeLessThanOrEqual(30);
     }
   });
@@ -45,6 +47,7 @@ describe('ManualProvider user input synthesis', () => {
     expect(isOk(res)).toBe(true);
     if (isOk(res)) {
       expect(res.value.readings).toHaveLength(24);
+      expect(res.value.utcOffsetSeconds).toBeUndefined();
       expect(res.value.readings[0]?.pm25).toBe(120);
       expect(res.value.readings[12]?.pm25).toBe(120);
     }
@@ -56,6 +59,7 @@ describe('ManualProvider user input synthesis', () => {
     expect(isOk(res)).toBe(true);
     if (isOk(res)) {
       expect(res.value.readings).toHaveLength(24);
+      expect(res.value.utcOffsetSeconds).toBeUndefined();
       // Diurnal curve has higher values at morning inversion than midday
       const morningVal = res.value.readings[5]?.pm25 ?? 0;
       const middayVal = res.value.readings[13]?.pm25 ?? 0;
@@ -91,12 +95,52 @@ describe('OpenMeteoProvider REST integration and fallback chain', () => {
     expect(isOk(res)).toBe(true);
     if (isOk(res)) {
       expect(res.value.readings).toHaveLength(24);
+      expect(res.value.utcOffsetSeconds).toBe(19800);
       expect(res.value.isSample).toBe(false);
       expect(res.value.readings[0]?.pm25).toBe(86);
       expect(res.value.readings[0]?.pm10).toBe(152);
     }
   });
+});
 
+describe('OpenMeteoProvider UTC boundary date selection', () => {
+  it('selects city local calendar day across UTC boundary and defaults offset', async () => {
+    const istMidnightUtc = new Date('2026-11-18T20:00:00Z').getTime();
+    const boundaryClock: Clock = { now: () => istMidnightUtc };
+    const dayTimes = [
+      ...Array.from(
+        { length: 24 },
+        (_, h) => `2026-11-18T${String(h).padStart(2, '0')}:00`
+      ),
+      ...Array.from(
+        { length: 24 },
+        (_, h) => `2026-11-19T${String(h).padStart(2, '0')}:00`
+      ),
+    ];
+    const pm25Values = dayTimes.map((_, idx) => (idx < 24 ? 40 : 165));
+    const pm10Values = dayTimes.map((_, idx) => (idx < 24 ? 65 : 260));
+    const fetcher: FetchPort = {
+      fetch: async () =>
+        new Response(
+          JSON.stringify({
+            hourly: { time: dayTimes, pm2_5: pm25Values, pm10: pm10Values },
+          })
+        ),
+    };
+
+    const res = await new OpenMeteoProvider(fetcher, boundaryClock).fetchHourly(
+      'Delhi'
+    );
+    expect(isOk(res)).toBe(true);
+    if (isOk(res)) {
+      expect(res.value.utcOffsetSeconds).toBe(19800);
+      expect(res.value.readings).toHaveLength(24);
+      expect(res.value.readings[0]).toEqual({ hour: 0, pm25: 165, pm10: 260 });
+    }
+  });
+});
+
+describe('OpenMeteoProvider validation and fallback chain', () => {
   it('rejects unregistered city names with invalidCity error', async () => {
     const fakeFetcher: FetchPort = { fetch: async () => ({}) as Response };
     const provider = new OpenMeteoProvider(fakeFetcher, fakeClock);
@@ -117,6 +161,7 @@ describe('OpenMeteoProvider REST integration and fallback chain', () => {
     if (isOk(result)) {
       expect(result.value.source).toBe('sample');
       expect(result.value.series.isSample).toBe(true);
+      expect(result.value.series.utcOffsetSeconds).toBeUndefined();
       expect(result.value.fallbackReason?.code).toBe('http');
     }
   });

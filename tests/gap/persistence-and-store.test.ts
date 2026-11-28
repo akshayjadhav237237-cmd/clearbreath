@@ -42,6 +42,7 @@ const INITIAL_STORE_STATE = {
   activePreset: 'delhiFamily' as const,
   completedActionIds: [] as string[],
   hourlySeries: null,
+  nowMs: undefined,
   isAirDataLoading: false,
   airDataError: null,
   aiConsent: false,
@@ -175,11 +176,11 @@ describe('useAppStore setters, presets, and toggles', () => {
     s.toggleActionCompleted('act-1');
     s.toggleActionCompleted('act-1');
     s.setHourlySeries({ city: 'Delhi', isSample: true, readings: [] });
+    s.setNowMs(1700000000000);
     s.setAirDataLoading(true);
     s.setAirDataError('Offline');
     s.showToast('Saved');
     s.hideToast();
-
     const next = useAppStore.getState();
     expect(next.activeTab).toBe('plan');
     expect(next.selectedCity).toBe('Mumbai');
@@ -188,6 +189,7 @@ describe('useAppStore setters, presets, and toggles', () => {
     expect(next.activePreset).toBe('custom');
     expect(next.completedActionIds).toEqual([]);
     expect(next.hourlySeries?.city).toBe('Delhi');
+    expect(next.nowMs).toBe(1700000000000);
     expect(next.isAirDataLoading).toBe(true);
     expect(next.airDataError).toBe('Offline');
     expect(next.toastMessage).toBeNull();

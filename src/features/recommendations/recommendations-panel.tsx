@@ -4,7 +4,7 @@ import { useAppStore } from '../../app/store';
 import { generateRecommendations } from '../../domain/recommend';
 import { getActionCatalog } from '../../domain/actions';
 import { getActionsDict } from '../../shared/i18n/actions-dict';
-import { selectAqiAndPlan } from '../../shared/state/selectors';
+import { selectAqiAndPlan } from '../../domain/selectors';
 import type { ActionCategory } from '../../domain/contracts';
 import { RecommendationItemCard, type RecItem } from './recommendation-card';
 import { RecommendationsHeader } from './recommendations-header';
@@ -35,15 +35,17 @@ function useRecommendationsModel(selectedCategory: ActionCategory | 'all') {
       profile: s.profile,
       hourlySeries: s.hourlySeries,
       selectedCity: s.selectedCity,
+      nowMs: s.nowMs,
       completedActionIds: s.completedActionIds,
       toggleActionCompleted: s.toggleActionCompleted,
       language: s.language,
     }))
   );
-  const { profile, hourlySeries, selectedCity, completedActionIds } = state;
+  const { profile, hourlySeries, selectedCity, nowMs, completedActionIds } =
+    state;
   const { aqi, plan } = useMemo(
-    () => selectAqiAndPlan({ selectedCity, hourlySeries, profile }),
-    [selectedCity, hourlySeries, profile]
+    () => selectAqiAndPlan({ selectedCity, hourlySeries, profile }, nowMs),
+    [selectedCity, hourlySeries, profile, nowMs]
   );
   const items = useMemo((): readonly RecItem[] => {
     const res = generateRecommendations(profile, aqi, plan, getActionCatalog());

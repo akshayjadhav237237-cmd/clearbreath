@@ -2,7 +2,9 @@ import { lazy, Suspense, useEffect, useMemo, type JSX } from 'react';
 import { useAppStore, type NavigationTab } from './store';
 import { getTranslations } from '../shared/i18n';
 import { getShellDict } from '../shared/i18n/shell-dict';
-import { selectCurrentAqi } from '../shared/state/selectors';
+import type { Clock } from '../shared/ports';
+import { SystemClock } from '../shared/system-ports';
+import { selectCurrentAqi } from '../domain/selectors';
 import { Badge, Toast, SegmentedControl, ErrorBoundary } from '../shared/ui';
 import { AirNowPanel } from '../features/air-now';
 
@@ -43,20 +45,14 @@ const LANG_OPTIONS = [
 ];
 
 function AppHeader(): JSX.Element {
-  const {
-    language,
-    setLanguage,
-    theme,
-    toggleTheme,
-    selectedCity,
-    hourlySeries,
-    profile,
-  } = useAppStore();
-  const t = getTranslations(language);
-  const shell = getShellDict(language);
+  const store = useAppStore();
+  const { selectedCity, hourlySeries, profile, nowMs } = store;
+  const t = getTranslations(store.language);
+  const shell = getShellDict(store.language);
+  const isLight = store.theme === 'light';
   const aqi = useMemo(
-    () => selectCurrentAqi({ selectedCity, hourlySeries, profile }),
-    [selectedCity, hourlySeries, profile]
+    () => selectCurrentAqi({ selectedCity, hourlySeries, profile }, nowMs),
+    [selectedCity, hourlySeries, profile, nowMs]
   );
 
   return (
@@ -76,18 +72,18 @@ function AppHeader(): JSX.Element {
           </Badge>
           <SegmentedControl
             options={LANG_OPTIONS}
-            value={language}
-            onChange={setLanguage}
+            value={store.language}
+            onChange={store.setLanguage}
             ariaLabel={shell.langAria}
             size="sm"
           />
           <button
             type="button"
-            onClick={toggleTheme}
-            aria-label={theme === 'light' ? shell.toDark : shell.toLight}
+            onClick={store.toggleTheme}
+            aria-label={isLight ? shell.toDark : shell.toLight}
             className="rounded-lg border border-slate-200 p-[6px] text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
           >
-            {theme === 'light' ? '🌙' : '☀️'}
+            {isLight ? '🌙' : '☀️'}
           </button>
         </div>
       </div>
@@ -125,11 +121,23 @@ function AppNav(): JSX.Element {
   );
 }
 
+interface AppProps {
+  readonly clock?: Clock;
+}
+
 /** Top-level application shell component routing vertical feature slices. */
-export function App(): JSX.Element {
-  const { activeTab, toastMessage, hideToast, theme, language } = useAppStore();
+export function App({ clock }: AppProps): JSX.Element {
+  const { activeTab, toastMessage, hideToast, theme, language, setNowMs } =
+    useAppStore();
+  const activeClock = useMemo(() => clock ?? new SystemClock(), [clock]);
   const shell = getShellDict(language);
   const t = getTranslations(language);
+
+  useEffect(() => {
+    setNowMs(activeClock.now());
+    const timer = window.setInterval(() => setNowMs(activeClock.now()), 60_000);
+    return () => window.clearInterval(timer);
+  }, [activeClock, setNowMs]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');

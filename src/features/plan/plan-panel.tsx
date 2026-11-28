@@ -5,13 +5,13 @@ import { getActionCatalog } from '../../domain/actions';
 import { generateRecommendations } from '../../domain/recommend';
 import { getTranslations } from '../../shared/i18n';
 import { getPlanDict } from '../../shared/i18n/plan-dict';
-import { selectAqiAndPlan } from '../../shared/state/selectors';
+import { selectAqiAndPlan } from '../../domain/selectors';
 import { SystemClock } from '../../shared/system-ports';
 import type { HourlyReading } from '../../domain/contracts';
 import { DiurnalChart } from './diurnal-chart';
 import { PlanExportBar } from './plan-export-bar';
 import { PlanMetrics } from './plan-metrics';
-import { SmogDayPlanPrint } from '../print';
+import { SmogDayPlanPrint } from './smog-day-plan-print';
 
 function getValidReadings(
   readings?: readonly HourlyReading[]
@@ -29,11 +29,12 @@ function getValidReadings(
 
 /** Interactive 24-hour diurnal particulate curve and mitigation scheduling advisory panel. */
 export function PlanPanel(): JSX.Element {
-  const { selectedCity, hourlySeries, profile, language } = useAppStore(
+  const { selectedCity, hourlySeries, profile, nowMs, language } = useAppStore(
     useShallow((s) => ({
       selectedCity: s.selectedCity,
       hourlySeries: s.hourlySeries,
       profile: s.profile,
+      nowMs: s.nowMs,
       language: s.language,
     }))
   );
@@ -41,8 +42,8 @@ export function PlanPanel(): JSX.Element {
   const dict = getPlanDict(language);
 
   const { aqi, plan } = useMemo(
-    () => selectAqiAndPlan({ selectedCity, hourlySeries, profile }),
-    [selectedCity, hourlySeries, profile]
+    () => selectAqiAndPlan({ selectedCity, hourlySeries, profile }, nowMs),
+    [selectedCity, hourlySeries, profile, nowMs]
   );
   const recommendations = useMemo(() => {
     const res = generateRecommendations(profile, aqi, plan, getActionCatalog());
@@ -58,8 +59,8 @@ export function PlanPanel(): JSX.Element {
   );
   const bestWindow = plan.outdoorWindows[0] ?? null;
   const todayIsoDate = useMemo(
-    () => new Date(new SystemClock().now()).toISOString().slice(0, 10),
-    []
+    () => new Date(nowMs ?? new SystemClock().now()).toISOString().slice(0, 10),
+    [nowMs]
   );
   const handlePrint = (): void => {
     if (typeof window !== 'undefined') window.print();

@@ -11,10 +11,7 @@ import {
   getShellDict,
   type ShellDict,
 } from '../../shared/i18n/shell-dict';
-import {
-  selectCurrentAqi,
-  selectCurrentReading,
-} from '../../shared/state/selectors';
+import { selectCurrentAqi, selectCurrentReading } from '../../domain/selectors';
 import { fetchAirDataWithFallback } from '../../ai/airdata/fallback-chain';
 import { OpenMeteoProvider } from '../../ai/airdata/open-meteo-provider';
 import { SampleProvider } from '../../ai/airdata/sample-provider';
@@ -115,6 +112,7 @@ export function AirNowPanel(): JSX.Element {
     setHourlySeries,
     setAirDataLoading,
     profile,
+    nowMs,
     language,
   ] = useAppStore(
     useShallow((s) => [
@@ -124,6 +122,7 @@ export function AirNowPanel(): JSX.Element {
       s.setHourlySeries,
       s.setAirDataLoading,
       s.profile,
+      s.nowMs,
       s.language,
     ])
   );
@@ -133,12 +132,12 @@ export function AirNowPanel(): JSX.Element {
   useAirNowLoader(selectedCity, setAirDataLoading, setHourlySeries);
 
   const currentReading = useMemo(
-    () => selectCurrentReading({ selectedCity, hourlySeries, profile }),
-    [selectedCity, hourlySeries, profile]
+    () => selectCurrentReading({ selectedCity, hourlySeries, profile }, nowMs),
+    [selectedCity, hourlySeries, profile, nowMs]
   );
   const aqi = useMemo(
-    () => selectCurrentAqi({ selectedCity, hourlySeries, profile }),
-    [selectedCity, hourlySeries, profile]
+    () => selectCurrentAqi({ selectedCity, hourlySeries, profile }, nowMs),
+    [selectedCity, hourlySeries, profile, nowMs]
   );
   const sensitivity = determineHouseholdSensitivity(profile.members);
   const guidance = getLocalizedGuidance(

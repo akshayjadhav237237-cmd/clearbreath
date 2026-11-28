@@ -7,16 +7,17 @@ import {
   formatCommunityBroadcast,
   getShellDict,
 } from '../../shared/i18n/shell-dict';
-import { selectCurrentAqi, selectDayPlan } from '../../shared/state/selectors';
+import { selectCurrentAqi, selectDayPlan } from '../../domain/selectors';
 
 /** Generates shareable air quality advisories for residential welfare associations and community groups. */
 export function CommunityPanel(): JSX.Element {
-  const { selectedCity, hourlySeries, profile, showToast, language } =
+  const { selectedCity, hourlySeries, profile, nowMs, showToast, language } =
     useAppStore(
       useShallow((s) => ({
         selectedCity: s.selectedCity,
         hourlySeries: s.hourlySeries,
         profile: s.profile,
+        nowMs: s.nowMs,
         showToast: s.showToast,
         language: s.language,
       }))
@@ -25,8 +26,8 @@ export function CommunityPanel(): JSX.Element {
   const shell = getShellDict(language);
 
   const aqi = useMemo(
-    () => selectCurrentAqi({ selectedCity, hourlySeries, profile }),
-    [selectedCity, hourlySeries, profile]
+    () => selectCurrentAqi({ selectedCity, hourlySeries, profile }, nowMs),
+    [selectedCity, hourlySeries, profile, nowMs]
   );
   const dayPlan = useMemo(
     () => selectDayPlan({ selectedCity, hourlySeries, profile }),

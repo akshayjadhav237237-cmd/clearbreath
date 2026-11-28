@@ -8,7 +8,7 @@ import {
   selectCurrentAqi,
   selectCurrentReading,
   selectDayPlan,
-} from '../../shared/state/selectors';
+} from '../../domain/selectors';
 import type { GroundingFact, Language } from '../../ai/contracts';
 import type {
   AqiResult,
@@ -93,12 +93,13 @@ function useAssistantModel() {
       profile: s.profile,
       hourlySeries: s.hourlySeries,
       selectedCity: s.selectedCity,
+      nowMs: s.nowMs,
       aiConsent: s.aiConsent,
       setAiConsent: s.setAiConsent,
       language: s.language,
     }))
   );
-  const { profile, hourlySeries, selectedCity, language } = store;
+  const { profile, hourlySeries, selectedCity, nowMs, language } = store;
   const t = getTranslations(language);
   const safeCityName =
     getCityById(selectedCity)?.name ??
@@ -107,10 +108,13 @@ function useAssistantModel() {
     () => ({ selectedCity, hourlySeries, profile }),
     [selectedCity, hourlySeries, profile]
   );
-  const aqi = useMemo(() => selectCurrentAqi(selectorSlice), [selectorSlice]);
+  const aqi = useMemo(
+    () => selectCurrentAqi(selectorSlice, nowMs),
+    [selectorSlice, nowMs]
+  );
   const reading = useMemo(
-    () => selectCurrentReading(selectorSlice),
-    [selectorSlice]
+    () => selectCurrentReading(selectorSlice, nowMs),
+    [selectorSlice, nowMs]
   );
   const plan = useMemo(() => selectDayPlan(selectorSlice), [selectorSlice]);
   const facts = useMemo(

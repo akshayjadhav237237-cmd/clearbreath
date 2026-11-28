@@ -119,6 +119,7 @@ export interface AiProvider {
 export interface HourlySeries {
   readonly city: string;
   readonly readings: readonly HourlyReading[];
+  readonly utcOffsetSeconds?: number;
   readonly isSample: boolean;
   readonly attribution?: string;
 }

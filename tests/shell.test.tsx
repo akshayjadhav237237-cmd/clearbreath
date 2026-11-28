@@ -2,6 +2,11 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { App } from '../src/app';
 import { useAppStore } from '../src/app/store';
+import type { Clock } from '../src/shared/ports';
+
+const MIDDAY_CLOCK: Clock = {
+  now: () => new Date(2026, 10, 18, 12, 0, 0, 0).getTime(),
+};
 
 afterEach(() => {
   cleanup();
@@ -11,13 +16,14 @@ afterEach(() => {
     language: 'en',
     theme: 'light',
     hourlySeries: null,
+    nowMs: undefined,
     selectedCity: 'Delhi',
   });
 });
 
 describe('App shell', () => {
   it('renders header, main, and footer landmarks with unified AQI badge', () => {
-    const { rerender } = render(<App />);
+    const { rerender } = render(<App clock={MIDDAY_CLOCK} />);
     expect(screen.getByRole('banner')).toBeDefined();
     expect(screen.getByRole('main')).toBeDefined();
     expect(screen.getByRole('contentinfo')).toBeDefined();
@@ -35,7 +41,7 @@ describe('App shell', () => {
         })),
       },
     });
-    rerender(<App />);
+    rerender(<App clock={MIDDAY_CLOCK} />);
     expect(screen.getByText('AQI 500 (Severe)')).toBeDefined();
   });
 
@@ -58,7 +64,7 @@ describe('App shell', () => {
   });
 
   it('toggles application language between English and Hindi across shell', () => {
-    render(<App />);
+    render(<App clock={MIDDAY_CLOCK} />);
     const hindiRadio = screen.getByRole('radio', { name: 'हिन्दी' });
     fireEvent.click(hindiRadio);
     expect(screen.getByText('परिवार प्रोफाइल')).toBeDefined();
