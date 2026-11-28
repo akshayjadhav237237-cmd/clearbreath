@@ -22,6 +22,7 @@ afterEach(() => {
     profile: DEFAULT_HOUSEHOLD_PERSONA,
     completedActionIds: [],
     hourlySeries: null,
+    nowMs: undefined,
   });
 });
 
@@ -86,6 +87,25 @@ describe('ComparePanel live scenarios', () => {
     expect(screen.getByText('-1,510 µg/day')).toBeDefined();
     expect(screen.getByText('79')).toBeDefined();
     expect(screen.getByText('43')).toBeDefined();
+  });
+
+  it('uses live reading PM2.5 directly without AQI inversion skew (Noida 62 vs 61)', () => {
+    useAppStore.setState({
+      selectedCity: 'Noida',
+      hourlySeries: {
+        city: 'Noida',
+        readings: makeReadings(62, 100),
+        isSample: false,
+        utcOffsetSeconds: 19800,
+      },
+      nowMs: Date.UTC(2026, 10, 28, 6, 30, 0),
+    });
+
+    render(<ComparePanel />);
+    expect(
+      screen.getByText(/Live AQI 104 • Outdoor PM2\.5: 62 µg\/m³/i)
+    ).toBeDefined();
+    expect(screen.getByText(/62 µg\/m³ outdoor PM2\.5/i)).toBeDefined();
   });
 });
 

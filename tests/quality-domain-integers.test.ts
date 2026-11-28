@@ -119,9 +119,12 @@ describe('Quality Contract: Planner, Scenario & Recommender Integers', () => {
       ACTION_CATALOG
     );
     expect(recs.ok).toBe(true);
-    const summary = summarizeScenario(DEFAULT_HOUSEHOLD_PERSONA, aqi, [
-      'act-indoor-seal-gaps',
-    ]);
+    const summary = summarizeScenario(
+      DEFAULT_HOUSEHOLD_PERSONA,
+      aqi,
+      ['act-indoor-seal-gaps'],
+      95
+    );
     expect(Number.isInteger(summary.baselineDoseUg)).toBe(true);
     expect(Number.isInteger(summary.mitigatedDoseUg)).toBe(true);
     expect(

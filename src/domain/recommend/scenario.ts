@@ -15,7 +15,6 @@ import { checkActionEligibility } from './eligibility';
 import {
   INCENSE_ACTION_ID,
   INCENSE_COMBUSTION_ASSUMPTION,
-  aqiToPm25,
   calculateEmissionsSaved,
 } from './quantification';
 
@@ -100,17 +99,31 @@ function buildScenarioAssumptions(
   return assumptions;
 }
 
+/** Normalizes supplied outdoor PM2.5 reading to a finite non-negative integer for a classified AQI snapshot. */
+function normalizeOutdoorPm25(
+  outdoorPm25: number,
+  category: AqiResult['category']
+): number {
+  if (!category || !Number.isFinite(outdoorPm25)) {
+    return 0;
+  }
+  return toInteger(Math.max(0, outdoorPm25));
+}
+
 /** Summarizes baseline vs mitigated indoor concentration, inhaled dose, cost, and carbon savings. */
 export function summarizeScenario(
   profile: HouseholdProfile,
   aqi: AqiResult,
-  completedActionIds: readonly string[]
+  completedActionIds: readonly string[],
+  outdoorPm25: number
 ): ScenarioSummary {
-  const safeAqi = Number.isFinite(aqi.value) && aqi.value > 0 ? aqi.value : 0;
-  const outdoorPm25 = toInteger(aqiToPm25(safeAqi));
-  const ctx = resolveExposureContext(profile, outdoorPm25);
+  const safeOutdoorPm25 = normalizeOutdoorPm25(outdoorPm25, aqi.category);
+  const ctx = resolveExposureContext(profile, safeOutdoorPm25);
   const baselineIndoorPm25 = ctx.indoorPm25;
-  const baselineDoseUg = calculateHouseholdBaselineDose(profile, outdoorPm25);
+  const baselineDoseUg = calculateHouseholdBaselineDose(
+    profile,
+    safeOutdoorPm25
+  );
   const eligibleActions = resolveEligibleActions(completedActionIds, profile);
   const { indoorSurvival, exposureSurvival } =
     combineSurvivalFactors(eligibleActions);
@@ -125,7 +138,7 @@ export function summarizeScenario(
   );
   const rawMitigatedDose = calculateHouseholdDose(profile, {
     indoorPm25: mitigatedIndoorPm25,
-    outdoorPm25,
+    outdoorPm25: safeOutdoorPm25,
     indoorMins: ctx.indoorMins,
     outdoorMins: ctx.outdoorMins + ctx.commuteMins,
     maskFitBps,
@@ -141,7 +154,7 @@ export function summarizeScenario(
   );
 
   return {
-    outdoorPm25,
+    outdoorPm25: safeOutdoorPm25,
     baselineIndoorPm25,
     mitigatedIndoorPm25,
     baselineDoseUg,

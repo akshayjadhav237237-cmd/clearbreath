@@ -3,7 +3,6 @@ import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '../../app/store';
 import { getActionCatalog } from '../../domain/actions';
 import type { Action } from '../../domain/contracts';
-import { aqiToPm25 } from '../../domain/recommend';
 import type { Language } from '../../shared/i18n';
 import { getTranslations } from '../../shared/i18n';
 import {
@@ -77,25 +76,27 @@ function resolveActionPair(
   return [choiceA, choiceB];
 }
 
-/** Side-by-side comparative impact modeling evaluating baseline vs mitigated scenario outcomes. */
-export function ComparePanel(): JSX.Element {
-  const { profile, hourlySeries, selectedCity, completedActionIds, language } =
-    useAppStore(
-      useShallow((s) => ({
-        profile: s.profile,
-        hourlySeries: s.hourlySeries,
-        selectedCity: s.selectedCity,
-        completedActionIds: s.completedActionIds,
-        language: s.language,
-      }))
-    );
-
-  const t = getTranslations(language);
-  const dict = getCompareTranslations(language);
+function useCompareViewState() {
+  const {
+    profile,
+    hourlySeries,
+    selectedCity,
+    completedActionIds,
+    nowMs,
+    language,
+  } = useAppStore(
+    useShallow((s) => ({
+      profile: s.profile,
+      hourlySeries: s.hourlySeries,
+      selectedCity: s.selectedCity,
+      completedActionIds: s.completedActionIds,
+      nowMs: s.nowMs,
+      language: s.language,
+    }))
+  );
   const catalog = useMemo(() => getActionCatalog(), []);
   const [choiceAId, setChoiceAId] = useState(DEFAULT_CHOICE_A_ID);
   const [choiceBId, setChoiceBId] = useState(DEFAULT_CHOICE_B_ID);
-
   const viewModel = useMemo(
     () =>
       buildCompareViewModel({
@@ -103,24 +104,54 @@ export function ComparePanel(): JSX.Element {
         hourlySeries,
         selectedCity,
         completedActionIds,
+        nowMs,
       }),
-    [profile, hourlySeries, selectedCity, completedActionIds]
+    [profile, hourlySeries, selectedCity, completedActionIds, nowMs]
   );
-
   const [choiceA, choiceB] = resolveActionPair(catalog, choiceAId, choiceBId);
-  const liveOutdoorPm25 = aqiToPm25(viewModel.aqi.value);
+  const liveOutdoorPm25 = viewModel.summary.outdoorPm25;
   const comparison = useMemo(
     () =>
       choiceA && choiceB
         ? evaluateActionComparison({
             choiceA,
             choiceB,
-            aqi: viewModel.aqi,
+            outdoorPm25: liveOutdoorPm25,
             profile,
           })
         : { doseDeltaUg: 0, emissionsDeltaGrams: 0, summary: '' },
-    [choiceA, choiceB, viewModel.aqi, profile]
+    [choiceA, choiceB, liveOutdoorPm25, profile]
   );
+  return {
+    profile,
+    language,
+    catalog,
+    viewModel,
+    choiceA,
+    choiceB,
+    setChoiceAId,
+    setChoiceBId,
+    liveOutdoorPm25,
+    comparison,
+  };
+}
+
+/** Side-by-side comparative impact modeling evaluating baseline vs mitigated scenario outcomes. */
+export function ComparePanel(): JSX.Element {
+  const {
+    profile,
+    language,
+    catalog,
+    viewModel,
+    choiceA,
+    choiceB,
+    setChoiceAId,
+    setChoiceBId,
+    liveOutdoorPm25,
+    comparison,
+  } = useCompareViewState();
+  const t = getTranslations(language);
+  const dict = getCompareTranslations(language);
 
   return (
     <section aria-labelledby="compare-heading" className="space-y-6">

@@ -7,7 +7,6 @@ import type {
   HourlyReading,
 } from '../../domain/contracts';
 import {
-  aqiToPm25,
   compareChoices,
   generateRecommendations,
   summarizeScenario,
@@ -18,16 +17,22 @@ import type {
   ComparisonResult,
 } from '../../domain/recommend/types';
 import { basisPointsToWholePercent } from '../../domain/units';
-import { selectCurrentAqi, selectDayPlan } from '../../shared/state/selectors';
+import {
+  selectCurrentAqi,
+  selectCurrentReading,
+  selectDayPlan,
+} from '../../domain/selectors';
 
 /** Store slice required to construct live comparative scenario metrics. */
 interface CompareModelInput {
   readonly profile: HouseholdProfile;
   readonly hourlySeries: {
     readonly readings: readonly HourlyReading[];
+    readonly utcOffsetSeconds?: number;
   } | null;
   readonly selectedCity: string;
   readonly completedActionIds: readonly string[];
+  readonly nowMs: number | undefined;
 }
 
 /** Evaluated live scenario view model backing Compare panel cards. */
@@ -44,7 +49,7 @@ export interface CompareViewModel {
 interface ActionComparisonInput {
   readonly choiceA: Action;
   readonly choiceB: Action;
-  readonly aqi: AqiResult;
+  readonly outdoorPm25: number;
   readonly profile: HouseholdProfile;
 }
 
@@ -57,12 +62,14 @@ export function buildCompareViewModel(
     hourlySeries: input.hourlySeries,
     profile: input.profile,
   };
-  const aqi = selectCurrentAqi(selectorState);
+  const reading = selectCurrentReading(selectorState, input.nowMs);
+  const aqi = selectCurrentAqi(selectorState, input.nowMs);
   const plan = selectDayPlan(selectorState);
   const summary = summarizeScenario(
     input.profile,
     aqi,
-    input.completedActionIds
+    input.completedActionIds,
+    reading.pm25
   );
   const recRes = generateRecommendations(
     input.profile,
@@ -95,9 +102,8 @@ export function buildCompareViewModel(
 export function evaluateActionComparison(
   input: ActionComparisonInput
 ): ComparisonResult {
-  const outdoorPm25 = aqiToPm25(input.aqi.value);
   const context: ComparisonContext = {
-    currentOutdoorPm25: outdoorPm25,
+    currentOutdoorPm25: input.outdoorPm25,
     home: input.profile.home,
     commuteKm: input.profile.lifestyle.commute.distanceKm,
   };
