@@ -131,3 +131,13 @@ Audited on `2026-11-27T16:46:46.630Z` (`45` assertions passed, `0` failed):
 
 - **Live Gemini API Execution**: Gemini live call not verified (`GEMINI_API_KEY` not present during audit; only static request-builder checks and mocked `FetchPort` provider unit tests ran).
 - **Physical Mobile Devices**: Mobile layout (`320x640`) and Mobile Lighthouse (`13.5.0`) were verified in Headless Chromium emulation rather than physical mobile hardware.
+
+## 8. Pass 3 Local Re-verification (Hardening and Branch Coverage)
+
+Re-ran `npm run check` after adding reduced-motion and forced-colors styles, COOP/CORP headers, `SECURITY.md`, and branch-coverage tests (`2026-11-29 UTC`, Node.js `v20+`, local clean install):
+
+- **Tests**: `68` files, `419` tests passed (`0` failed).
+- **Coverage**: `98.02%` statements, `91.10%` branches, `98.81%` functions, `98.34%` lines.
+- **Bundles**: Initial JS `70.51 KiB` vs `75 KiB`; CSS `5.68 KiB` vs `20 KiB`.
+- **Real Chromium E2E**: `18` passed across `4` spec files against the production build.
+- **Live headers**: `vercel.json` now configures `8` headers (adds `Cross-Origin-Opener-Policy` and `Cross-Origin-Resource-Policy`, both `same-origin`); the `6/6` live observation in section 5 predates them and should be re-run after redeploy.
