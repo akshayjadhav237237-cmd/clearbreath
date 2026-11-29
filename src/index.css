@@ -9,3 +9,24 @@ html {
 html.dark {
   color-scheme: dark;
 }
+
+/* Respect users who ask the OS to minimise motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep keyboard focus visible in Windows High Contrast / forced-colors mode. */
+@media (forced-colors: active) {
+  :focus-visible,
+  :focus {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+}
