@@ -8,8 +8,8 @@ Clearbreath is a GenAI-powered urban air quality advisory assistant designed to 
 
 ## Vertical & Persona
 
-- **Vertical**: Family and community air-quality planning during seasonal winter smog episodes.
-- **Default Persona**: Codified in `src/config/persona.ts` as `DEFAULT_HOUSEHOLD_PERSONA` (`Sharma Family (Delhi-NCR)`): `adult` (`respiratoryCondition: false`), `child` (`respiratoryCondition: true`), and `older` (`respiratoryCondition: true`), in a 90 m² apartment (`average` sealing, 250 m³/h CADR purifier, kitchen exhaust, `png` cooking fuel), 12 km / 35 min `metro` commute, 45 min/day outdoors, and ₹5,000 monthly mitigation budget.
+- **Focus**: Helping families and neighbours plan their day when winter smog sets in.
+- **Default household**: In `src/config/persona.ts`, I set `DEFAULT_HOUSEHOLD_PERSONA` to `Sharma Family (Delhi-NCR)`. The three profiles are `adult` (`respiratoryCondition: false`), `child` (`respiratoryCondition: true`) and `older` (`respiratoryCondition: true`). Their 90 m² flat has `average` sealing, a 250 m³/h CADR purifier, a kitchen exhaust fan and `png` cooking fuel. I used a 12 km, 35-minute `metro` commute, 45 minutes outdoors per day and a ₹5,000 monthly budget.
 
 ## Problem Map
 
@@ -36,13 +36,13 @@ graph TD
   G --> H[7 Feature Panels: AirNow, Household, Plan, Actions, Compare, Assistant, Community]
 ```
 
-Built with React 18, TypeScript, Zustand, Zod (`4.6.7` via `zod/mini`), Tailwind CSS, Vite (`6.4.5`), Vitest (`4.1.12`), and Playwright (`1.64.1`). India CPCB NAQI breakpoints and advisories execute in the browser from static domain tables, while Open-Meteo supplies hourly PM2.5 and PM10 readings (with deterministic `SampleProvider` fallback on fetch error). Shared `HEADLINE_HOUR = 12` selectors (`selectCurrentAqi` and `selectAqiAndPlan` in `src/shared/state/selectors.ts`) keep headline AQI and diurnal windows synchronized across Air Now, Daily Plan, Recommendations, Compare, Assistant, Community, and the Print view, with complete EN/HI translation coverage across active UI panels and exports. **Gemini live call not verified** (`GEMINI_API_KEY` not present during audit; only static request-builder and mocked `FetchPort` provider tests ran); `LocalProvider` provides a local deterministic template engine in the browser when consent or an in-memory key is absent.
+I used React 18, TypeScript, Zustand, Zod (`4.6.7` via `zod/mini`), Tailwind CSS, Vite (`6.4.5`), Vitest (`4.1.12`), and Playwright (`1.64.1`). The browser calculates AQI from India’s CPCB tables. Open-Meteo supplies hourly PM2.5 and PM10 readings. If that request fails, `SampleProvider` supplies sample data. Shared `HEADLINE_HOUR = 12` selectors (`selectCurrentAqi` and `selectAqiAndPlan` in `src/shared/state/selectors.ts`) keep the AQI and time windows consistent across Air Now, Daily Plan, Recommendations, Compare, Assistant, Community, and the Print view, including English and Hindi exports. **Gemini live call not verified** (`GEMINI_API_KEY` not present during audit; only static request-builder and mocked `FetchPort` provider tests ran); `LocalProvider` uses templates in the browser if you haven’t opted in or supplied a key.
 
 Modelled mitigation action reductions (`Actions`) and scenario comparisons (`Compare`) display explicit estimate disclosures (`"Modelled estimate under stated assumptions; actual exposure varies with real-world ventilation and emission sources."`) in both English and Hindi, alongside `Confidence` tiers (`act-indoor-no-incense-candles` carries `Confidence: Low` with an explicit prior-combustion assumption note), `Why this?` provenance drawers (`formulaId`, `sourceIds`, `assumptions`), and `"estimated cost-effectiveness"` wording. See [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md) for model parameters and [docs/SOURCES.md](docs/SOURCES.md) for verified citations.
 
 ## Data Egress & Allowlist Disclosure
 
-Cloud AI is optional and domain calculations run in the browser; outbound browser requests target only Open-Meteo (receiving static 2-decimal-place coordinates for the selected city on load or change) and Gemini (receiving only the allowlisted fields below, only after explicit consent and an in-memory API key).
+Calculations run in your browser. When you load or change a city, Open-Meteo receives its coordinates rounded to two decimal places. Gemini gets only the fields listed below, and only after you opt in and provide a key held in memory.
 
 <!-- privacy:start -->
 
